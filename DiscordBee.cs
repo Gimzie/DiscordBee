@@ -78,15 +78,14 @@ namespace MusicBeePlugin
 
       var workingDir = _mbApiInterface.Setting_GetPersistentStoragePath() + _about.Name;
       var settingsFilePath = $"{workingDir}\\{_about.Name}.settings";
-      _imgurAssetCachePath = $"{workingDir}\\{_about.Name}-Imgur.cache";
-      _imgurAlbum = $"{workingDir}\\{_about.Name}-Imgur.album";
+      _imgurAssetCachePath = $"{workingDir}\\{_about.Name}-ImgBB.cache";
 
       _settings = Settings.GetInstance(settingsFilePath);
       _settings.SettingChanged += SettingChangedCallback;
 
       _discordClient.ArtworkUploadEnabled = _settings.UploadArtwork;
       _discordClient.DiscordId = _settings.DiscordAppId;
-      UpdateAssetManager(_imgurAssetCachePath, new ImgurUploader(_imgurAlbum, _settings.ImgurClientId));
+      UpdateAssetManager(_imgurAssetCachePath, new ImgBBUploader(_settings.ImgBBApiKey));
       ToolStripMenuItem mainMenuItem = (ToolStripMenuItem)_mbApiInterface.MB_AddMenuItem($"mnuTools/{_about.Name}", null, null);
       mainMenuItem.DropDown.Items.Add("Uploader Health", null, ShowUploaderHealth);
 
@@ -138,9 +137,9 @@ namespace MusicBeePlugin
       {
         _discordClient.ArtworkUploadEnabled = _settings.UploadArtwork;
       }
-      if (e.SettingProperty.Equals("ImgurClientId"))
+      if (e.SettingProperty.Equals("ImgBBApiKey"))
       {
-        UpdateAssetManager(_imgurAssetCachePath, new ImgurUploader(_imgurAlbum, _settings.ImgurClientId));
+        UpdateAssetManager(_imgurAssetCachePath, new ImgBBUploader(_settings.ImgBBApiKey));
       }
     }
 
